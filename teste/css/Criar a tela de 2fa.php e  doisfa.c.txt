@@ -1,0 +1,1091 @@
+Criar a tela de 2fa.php e  doisfa.css, com as mensagens de erro, e css de acordo com a tela de login.php, cadastro.php, login.css e cadastro.php
+
+
+Tela de  2fa.php
+
+<?php
+    session_start();
+    $erros_login = $_SESSION['erros_login'] ?? [];
+    $nome_login = $_SESSION['nome_login'] ?? "";
+    $erro_autenticacao = $_SESSION['erro_autenticacao'] ?? "";
+
+    // Limpar as sessões de erro e nome
+    unset($_SESSION['erros_login']);
+    unset($_SESSION['nome_login']);
+    unset($_SESSION['erro_autenticacao']);
+?>
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" type="text/css" href="css/login.css">
+    <link rel="stylesheet" type="text/css" href="css/erro.css">
+    <title>Livraria Bom Tempo - Login</title>
+</head>
+
+<body>
+
+<header>
+    <section class="top">
+        <div id="logo">
+            <img src="img/flogo.jpg"/>
+        </div>
+
+        <div id="btn-voltar">
+             <a href="index.php" class="btn-voltar">← Voltar</a>
+        </div>
+    </section>
+</header>
+
+<main>
+    <div class="form-container">
+        <h2>Segundo Fator de Autenticação</h2>
+        <form id="meuFormulario" method ="POST" action="valida2FA.php">
+                               <?php  
+                    $perguntas = array("nomeM", "cep", "dataNasc"); 
+                    $perguntaEscolhida = $perguntas[array_rand($perguntas)]; 
+                    switch ($perguntaEscolhida) { 
+                        case "nomeM": 
+                            $pergunta = "Qual o nome da sua mãe?"; 
+                            echo'<input type="text" id="NomeM" class="inputText inputLetra input2FA" required="required" name="nomeM" title="" 
+maxlength="80" data-error="maeErro"> 
+                            <input id="DataNasc" style="display: none;"> 
+                            <input id="Cep" style="display: none;"> 
+                            <span class="span-placeholder"><i class="fa-solid fa-signature"></i> Nome da mãe</span> 
+                            <i class="i-box"></i> 
+                            </div>'; 
+                            echo'<span id="maeErro" class="span-erro">O campo "nome da mãe" deve possuir entre 15 e 80 caracteres 
+alfabéticos</span>'; 
+                            break; 
+                        case "cep": 
+                            $pergunta = "Qual o seu CEP?"; 
+                            echo'<input type="text" id="Cep" class="inputText input2FA" required="required" name="cep" title="" maxlength="9" data
+error="cepErro"> 
+                            <input id="DataNasc" style="display: none;"> 
+                            <input id="NomeM" style="display: none;"> 
+                            <span class="span-placeholder"><i class="fa-solid fa-house"></i> CEP</span> 
+                            <i class="i-box"></i> 
+                            </div>'; 
+                            echo'<span id="cepErro" class="span-erro">O campo "CEP" deve ser preenchido seguindo o exemplo: 12345-789</span>'; 
+                            break; 
+                        case "dataNasc": 
+                            $pergunta = "Qual sua data de nascimento?"; 
+                            echo'<input type="text" id="DataNasc" class="inputText input2FA" required="required" name="dataNasc" title="" 
+maxlength="10" data-error="nascimentoErro"> 
+<input id="NomeM" style="display: none;"> 
+<input id="Cep" style="display: none;"> 
+<span class="span-placeholder"><i class="fa-regular fa-calendar"></i> Data de nascimento</span> 
+<i class="i-box"></i> 
+</div>'; 
+echo'<span id="nascimentoErro" class="span-erro">O campo "data de nascimento" deve ser preenchido 
+corretamente</span>'; 
+break; 
+} 
+?> 
+
+            <div class='button'>
+                <button type="submit">Enviar</button>
+                <button type="reset">Limpar</button>
+            </div>
+        </form>
+        <br>    </div>
+</main>
+
+
+</body>
+</html>
+
+
+
+Tela de login
+
+<?php
+    session_start();
+    $erros_login = $_SESSION['erros_login'] ?? [];
+    $nome_login = $_SESSION['nome_login'] ?? "";
+    $erro_autenticacao = $_SESSION['erro_autenticacao'] ?? "";
+
+    // Limpar as sessões de erro e nome
+    unset($_SESSION['erros_login']);
+    unset($_SESSION['nome_login']);
+    unset($_SESSION['erro_autenticacao']);
+?>
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" type="text/css" href="css/login.css">
+    <link rel="stylesheet" type="text/css" href="css/erro.css">
+    <title>Livraria Bom Tempo - Login</title>
+</head>
+
+<body>
+
+<header>
+    <section class="top">
+        <div id="logo">
+            <img src="img/flogo.jpg"/>
+        </div>
+
+        <div id="btn-voltar">
+             <a href="index.php" class="btn-voltar">← Voltar</a>
+        </div>
+    </section>
+</header>
+
+<main>
+    <div class="form-container">
+        <h2>Login do Usuário</h2>
+        <form id="meuFormulario" method ="POST" action="validaLogin.php">
+            <?php if (!empty($erro_autenticacao)): ?>
+                <div class="erro-autenticacao"><?= $erro_autenticacao ?></div>
+            <?php endif; ?>
+
+            <label for="nome">Nome:</label>
+            <input type="text" id="nome" name="nome" value="<?= htmlspecialchars($nome_login) ?>" autocomplete="off">
+            <?php if (isset($erros_login['nome'])): ?>
+                <div class="erro-campo"><?= $erros_login['nome'] ?></div>
+            <?php endif; ?>
+
+            <label for="senha">Senha:</label>
+            <input type="password" id="senha" name="senha" autocomplete="off">
+            <?php if (isset($erros_login['senha'])): ?>
+                <div class="erro-campo"><?= $erros_login['senha'] ?></div>
+            <?php endif; ?>
+
+            <div class='button'>
+                <button type="submit">Enviar</button>
+                <button type="reset">Limpar</button>
+            </div>
+        </form>
+        <br>
+        <hr>
+        <div >
+            <p> Não tem uma conta?
+            <a href="cadastro.php">Crie uma conta</a></p>
+        </div>
+    </div>
+</main>
+
+</body>
+</html>
+
+
+
+Tela de cadastro.php
+
+<?php
+    session_start();
+    $erros = $_SESSION['erros'] ?? [];
+    $dados = $_SESSION['dados'] ?? [];
+
+    // Limpar as sessões para não exibir os erros/dados na próxima vez que a página for carregada
+    unset($_SESSION['erros']);
+    unset($_SESSION['dados']);
+
+    // Inicializa os campos com os valores da sessão (se existirem)
+    $campo_nome = $dados['campo_nome'] ?? "";
+    $campo_data = $dados['campo_data'] ?? "";
+    $campo_materno = $dados['campo_materno'] ?? "";
+    $campo_sexo = $dados['campo_sexo'] ?? "";
+    $campo_cpf = $dados['campo_cpf'] ?? "";
+    $campo_celular = $dados['campo_celular'] ?? "";
+    $campo_fixo = $dados['campo_fixo'] ?? "";
+    $campo_cep = $dados['campo_cep'] ?? "";
+    $campo_logradouro = $dados['campo_logradouro'] ?? "";
+    $campo_no = $dados['campo_no'] ?? "";
+    $campo_complemento = $dados['campo_complemento'] ?? "";
+    $campo_bairro = $dados['campo_bairro'] ?? "";
+    $campo_cidade = $dados['campo_cidade'] ?? "";
+    $campo_uf = $dados['campo_uf'] ?? "";
+    $campo_login = $dados['campo_login'] ?? "";
+    $campo_senha = ""; // Senha não deve ser pré-preenchida por segurança
+    $campo_confirma = ""; // Confirmação de senha também não
+
+?>
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" type="text/css" href="css/cadastro.css">
+    <link rel="stylesheet" type="text/css" href="css/erro.css">
+    <title>Livraria Bom Tempo - Cadastro</title>
+    
+</head>
+
+<body>
+
+<header>
+    <section  class="top"> 
+        <div id="logo">
+            <img src="img/flogo.jpg"/>
+        </div>
+
+        <div id="btn-voltar">
+             <a href="login.php" class="btn-voltar">← Voltar</a>
+        </div>
+    </section>
+</header>
+
+<main>
+    <div class="form-container">
+        <h2>Formulário de Cadastro</h2>
+        <form id="meuFormulario" method="POST" action="validacaoCadastro.php" novalidate >
+            <label for="nome">Nome Completo:</label>
+            <input type="text" id="nome" name="campo_nome" value="<?= htmlspecialchars($campo_nome) ?>" placeholder="Digite seu nome completo">
+            <?php if (isset($erros['campo_nome'])): ?>
+                <div class="erro-campo"><?= $erros['campo_nome'] ?></div>
+            <?php endif; ?>
+
+            <label for="data">Data de Nascimento</label>
+            <input type="text"  name='campo_data' placeholder="DD/MM/AAAA" id="data_nasc" value="<?= htmlspecialchars($campo_data) ?>" />
+            <?php if (isset($erros['campo_data'])): ?>
+                <div class="erro-campo"><?= $erros['campo_data'] ?></div>
+            <?php endif; ?>
+
+            <label for="sexo">Sexo</label>
+            <div>
+                <input type="radio" id="masculino" name="campo_sexo" value="M" <?= ($campo_sexo === 'M') ? 'checked' : '' ?>/>
+                <label for="masculino">Masculino</label>
+
+                <input type="radio" id="feminino" name="campo_sexo" value="F" <?= ($campo_sexo === 'F') ? 'checked' : '' ?>/>
+                <label for="feminino">Feminino</label>
+
+                <input type="radio" id="outro" name="campo_sexo" value="O" <?= ($campo_sexo === 'O') ? 'checked' : '' ?>/>
+                <label for="outro">Outro</label>
+            </div>
+            <?php if (isset($erros['campo_sexo'])): ?>
+                <div class="erro-campo"><?= $erros['campo_sexo'] ?></div>
+            <?php endif; ?>
+
+            <label for="mae">Nome Materno:</label>
+            <input type="text" id="mae" name="campo_materno" value="<?= htmlspecialchars($campo_materno) ?>" placeholder="Digite o nome da mãe">
+            <?php if (isset($erros['campo_materno'])): ?>
+                <div class="erro-campo"><?= $erros['campo_materno'] ?></div>
+            <?php endif; ?>
+
+            <label for="cpf">CPF</label>
+            <input type=TEXT  name='campo_cpf'  placeholder="xxx.xxx.xxx-xx" id="cpf" value="<?= htmlspecialchars($campo_cpf) ?>" />
+            <?php if (isset($erros['campo_cpf'])): ?>
+                <div class="erro-campo"><?= $erros['campo_cpf'] ?></div>
+            <?php endif; ?>
+            <br>
+
+            <label for="celular">Telefone Celular</label>
+            <INPUT type=TEXT  name='campo_celular'  placeholder="(+xx)(xx) xxxxx-xxxx"  id="tel_celular" value="<?= htmlspecialchars($campo_celular) ?>" />
+            <?php if (isset($erros['campo_celular'])): ?>
+                <div class="erro-campo"><?= $erros['campo_celular'] ?></div>
+            <?php endif; ?>
+
+            <label for="fixo">Telefone Fixo</label>
+            <INPUT type=text  name='campo_fixo'  placeholder="(+xx)(xx) xxxx-xxxx" id="tel_fixo" value="<?= htmlspecialchars($campo_fixo) ?>" />
+            <?php if (isset($erros['campo_fixo'])): ?>
+                <div class="erro-campo"><?= $erros['campo_fixo'] ?></div>
+            <?php endif; ?>
+
+             <label for="cep">CEP</label>
+             <input type=text  name='campo_cep' id="cep" value="<?= htmlspecialchars($campo_cep) ?>" placeholder="xxxxx-xxx" />
+             <?php if (isset($erros['campo_cep'])): ?>
+                 <div class="erro-campo"><?= $erros['campo_cep'] ?></div>
+             <?php endif; ?>
+
+             <label for="logradouro">Logradouro</label>
+             <input type=text  name='campo_logradouro' value="<?= htmlspecialchars($campo_logradouro) ?>" readonly />
+             <?php if (isset($erros['campo_logradouro'])): ?>
+                 <div class="erro-campo"><?= $erros['campo_logradouro'] ?></div>
+             <?php endif; ?>
+
+             <label for="numero">Número</label>
+             <input type=text  name='campo_no' value="<?= htmlspecialchars($campo_no) ?>" />
+             <?php if (isset($erros['campo_no'])): ?>
+                 <div class="erro-campo"><?= $erros['campo_no'] ?></div>
+             <?php endif; ?>
+
+             <label for="complemento">Complemento</label>
+             <INPUT type=text  name='campo_complemento' value="<?= htmlspecialchars($campo_complemento) ?>"/>
+             <?php if (isset($erros['campo_complemento'])): ?>
+                 <div class="erro-campo"><?= $erros['campo_complemento'] ?></div>
+             <?php endif; ?>
+
+             <label for="bairro">Bairro</label>
+             <input type=text  name='campo_bairro' value="<?= htmlspecialchars($campo_bairro) ?>" readonly />
+             <?php if (isset($erros['campo_bairro'])): ?>
+                 <div class="erro-campo"><?= $erros['campo_bairro'] ?></div>
+             <?php endif; ?>
+
+             <label for="cidade">Cidade</label>
+             <input type=text  name='campo_cidade' value="<?= htmlspecialchars($campo_cidade) ?>" readonly />
+             <?php if (isset($erros['campo_cidade'])): ?>
+                 <div class="erro-campo"><?= $erros['campo_cidade'] ?></div>
+             <?php endif; ?>
+
+             <label for="uf">UF</label>
+             <input type=text  name='campo_uf' value="<?= htmlspecialchars($campo_uf) ?>" readonly />
+             <?php if (isset($erros['campo_uf'])): ?>
+                 <div class="erro-campo"><?= $erros['campo_uf'] ?></div>
+             <?php endif; ?>
+
+             <label for="login">Login</label>
+             <input type=text  name='campo_login' id='login' autocomplete="off" value="<?= htmlspecialchars($campo_login) ?>"/>
+             <?php if (isset($erros['campo_login'])): ?>
+                 <div class="erro-campo"><?= $erros['campo_login'] ?></div>
+             <?php endif; ?>
+
+             <label for="senha">Senha</label>
+             <input type=password  name='campo_senha' id='senha' autocomplete="off"/>
+             <?php if (isset($erros['campo_senha'])): ?>
+                 <div class="erro-campo"><?= $erros['campo_senha'] ?></div>
+             <?php endif; ?>
+
+             <label for="confirma">Confirmar Senha</label>
+             <input type=password  name='campo_confirma' id='confirma'>
+             <?php if (isset($erros['campo_confirma'])): ?>
+                 <div class="erro-campo"><?= $erros['campo_confirma'] ?></div>
+             <?php endif; ?>
+
+            <div class='button'>
+                <button type="submit">Enviar</button>
+                <button type="reset">Limpar</button>
+            </div>
+        </form>
+        <br>
+        <hr>
+        <div >
+            <p> Já tem uma conta?
+            <a href="login.php">Login</a></p>
+        </div>
+    </div>
+</main>
+
+<script src="https://unpkg.com/imask"></script>
+<script src="js/mascara.js"></script>
+<script src="js/viacep.js"></script>      
+</body>
+</html>
+
+Css login
+
+/* Estilos gerais */
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+  font-family: Arial, sans-serif;
+    background-color: #fdfbe6; /* Cor de fundo */
+    color: #333;
+    display: grid;
+    grid-template-rows: auto 1fr auto; /* Define as linhas: altura automática para header, 1 fração para main (expande), auto para footer (se houver) */
+    grid-template-areas:
+        "header"
+        "main"
+        "."; /* Se houver um footer, você o definiria aqui */
+    align-items: center; /* Centraliza os itens verticalmente dentro de suas áreas (opcional) */
+    min-height: 100vh;
+    margin: 0;
+    
+}
+
+/* Cabeçalho */
+header {
+    width: 100%;
+    background-color: #fdfbe6; /* Um tom mais claro para o cabeçalho */
+    padding: 15px 0;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+#logo img {
+    max-height: 50px;
+}
+
+.btn-voltar {
+    display: inline-block;
+    text-decoration: none;
+    color: #fff;
+    background-color: #c4bd9b ; /* Cor primária do botão #007bff*/
+    padding: 10px 15px;
+    border-radius: 5px;
+    transition: background-color 0.3s ease;
+}
+
+.btn-voltar:hover {
+    background-color: #0056b3;
+}
+
+/* Main e Formulário */
+main {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+
+.form-container {
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 400px; /* Ajuste a largura máxima do formulário de login */
+    margin: 20px;
+}
+
+h2 {
+    text-align: center;
+    color: #333;
+    margin-bottom: 20px;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+}
+
+label {
+    margin-top: 10px;
+    color: #555;
+    font-weight: bold;
+}
+
+input[type="text"],
+input[type="password"] {
+    padding: 10px;
+    margin-top: 5px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 1em;
+}
+
+.button {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 20px;
+}
+
+button {
+    padding: 10px 20px;
+    background-color: #007bff; /* Cor azul para o botão de enviar */
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1em;
+    transition: background-color 0.3s ease;
+}
+
+button[type="reset"] {
+    background-color: #dc3545; /* Cor vermelha para o botão de limpar */
+}
+
+button:hover {
+    opacity: 0.9;
+}
+
+/* Link para Cadastro */
+.form-container > div {
+    text-align: center;
+    margin-top: 20px;
+    color: #555;
+}
+
+.form-container > div a {
+    color: #28a745; /* Cor verde para o link de cadastro */
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.form-container > div a:hover {
+    text-decoration: underline;
+}
+
+/* Estilos responsivos (opcional) */
+@media (max-width: 768px) {
+    .form-container {
+        margin: 10px;
+        padding: 20px;
+    }
+
+    .top {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    #btn-voltar {
+        margin-top: 10px;
+    }
+
+    .button {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    button {
+        width: 100%;
+    }
+}
+
+
+
+css cadastro.php
+
+/* Estilos gerais */
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    
+    font-family: Arial, sans-serif;
+    background-color: #fdfbe6; /* Cor de fundo */
+    color: #333;
+    display: grid;
+    grid-template-rows: auto 1fr auto; /* Define as linhas: altura automática para header, 1 fração para main (expande), auto para footer (se houver) */
+    grid-template-areas:
+        "header"
+        "main"
+        "."; /* Se houver um footer, você o definiria aqui */
+    align-items: center; /* Centraliza os itens verticalmente dentro de suas áreas (opcional) */
+    min-height: 100vh;
+    margin: 0;
+    padding-top: 20px; /* Adiciona um espaço no topo, se necessário */
+}
+
+/* Cabeçalho */
+header {
+    width: 100%;
+    background-color: #fdfbe6; /* Um tom mais claro para o cabeçalho */
+    padding: 15px 0;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 960px; /* Largura máxima do conteúdo */
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+#logo img {
+    max-height: 50px; /* Ajuste a altura do logo conforme necessário */
+}
+
+.btn-voltar {
+    display: inline-block;
+    text-decoration: none;
+    color: #fff;
+    background-color: #c4bd9b; /* Cor primária do botão */
+    padding: 10px 15px;
+    border-radius: 5px;
+    transition: background-color 0.3s ease;
+}
+
+.btn-voltar:hover {
+    background-color: #0056b3;
+}
+
+/* Main e Formulário */
+main {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+
+.form-container {
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 600px; /* Ajuste a largura máxima do formulário */
+    margin: 20px;
+}
+
+h2 {
+    text-align: center;
+    color: #333;
+    margin-bottom: 20px;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    column-gap: 100px;
+}
+
+label {
+    margin-top: 10px;
+    color: #555;
+    font-weight: bold;
+}
+
+input[type="text"],
+input[type="date"],
+input[type="password"] {
+    padding: 10px;
+    margin-top: 5px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 1em;
+}
+
+input[type="radio"] {
+    margin-right: 5px;
+}
+
+form > div > label { /* Estiliza as labels ao lado dos radios */
+    font-weight: normal;
+    margin-right: 15px;
+}
+
+.erro-campo {
+    color: red;
+    font-size: 0.9em;
+    margin-top: 5px;
+    margin-bottom: 10px;
+}
+
+.button {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 20px;
+}
+
+button {
+    padding: 10px 20px;
+    background-color: #28a745; /* Cor verde para o botão de enviar */
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1em;
+    transition: background-color 0.3s ease;
+}
+
+button[type="reset"] {
+    background-color: #dc3545; /* Cor vermelha para o botão de limpar */
+}
+
+button:hover {
+    opacity: 0.9;
+}
+
+/* Link para Login */
+.form-container > div {
+    text-align: center;
+    margin-top: 20px;
+    color: #555;
+}
+
+.form-container > div a {
+    color: #007bff;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.form-container > div a:hover {
+    text-decoration: underline;
+}
+
+/* Estilos responsivos (opcional) */
+@media (max-width: 768px) {
+    .form-container {
+        margin: 10px;
+        padding: 20px;
+    }
+
+    .top {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    #btn-voltar {
+        margin-top: 10px;
+    }
+
+    .button {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    button {
+        width: 100%;
+    }
+}
+
+===============================================================================================================================================================
+
+
+Ok, vamos criar o 2fa.php e o doisfa.css com base nos seus arquivos existentes (login.php, cadastro.php e seus respectivos CSS).
+
+A principal alteração na estrutura do 2fa.php será a manipulação das mensagens de erro e dos dados pré-preenchidos, que virão da sessão $_SESSION['erros_2fa'] e $_SESSION['dados_2fa'], de forma análoga ao que já faz no cadastro.php.
+
+Você já tem a lógica de escolha da pergunta, o que é ótimo! Vamos apenas integrá-la com o sistema de exibição de erros e pré-preenchimento de campos.
+
+1. 2fa.php
+PHP
+
+<?php
+session_start();
+
+// Redireciona se o usuário não estiver logado ou não houver dados de usuário na sessão
+if (!isset($_SESSION['usuario_logado'])) {
+    header("Location: login.php");
+    exit();
+}
+
+// Recupera as mensagens de erro e os dados pré-preenchidos da sessão, se existirem
+$erros_2fa = $_SESSION['erros_2fa'] ?? [];
+$dados_2fa = $_SESSION['dados_2fa'] ?? [];
+
+// Limpa as sessões de erro e dados para não exibir na próxima vez que a página for carregada
+unset($_SESSION['erros_2fa']);
+unset($_SESSION['dados_2fa']);
+
+// Informações do usuário logado (para exibir ou usar se necessário)
+$usuario_logado = $_SESSION['usuario_logado'];
+
+// Lógica para escolher a pergunta aleatoriamente
+// Garante que a pergunta escolhida seja persistida para validação subsequente
+if (!isset($_SESSION['pergunta_2fa'])) {
+    $perguntas_disponiveis = array("nomeM", "cep", "dataNasc");
+    $_SESSION['pergunta_2fa'] = $perguntas_disponiveis[array_rand($perguntas_disponiveis)];
+}
+$perguntaEscolhida = $_SESSION['pergunta_2fa'];
+
+$pergunta_label = '';
+$campo_nome = ''; // Para o nomeMaterno
+$campo_cep = '';  // Para o CEP
+$campo_dataNasc = ''; // Para a data de nascimento
+
+// Preenche o campo com o valor da sessão se houver erro
+switch ($perguntaEscolhida) {
+    case "nomeM":
+        $pergunta_label = "Qual o nome da sua mãe?";
+        $campo_nome = $dados_2fa['nomeM'] ?? '';
+        break;
+    case "cep":
+        $pergunta_label = "Qual o seu CEP?";
+        $campo_cep = $dados_2fa['cep'] ?? '';
+        break;
+    case "dataNasc":
+        $pergunta_label = "Qual sua data de nascimento?";
+        $campo_dataNasc = $dados_2fa['dataNasc'] ?? '';
+        break;
+}
+
+// Mensagem de erro geral para 2FA, se houver
+$erro_autenticacao_2fa = $_SESSION['erro_autenticacao_2fa'] ?? '';
+unset($_SESSION['erro_autenticacao_2fa']);
+
+?>
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="css/doisfa.css">
+    <link rel="stylesheet" type="text/css" href="css/erro.css">
+    <title>Livraria Bom Tempo - 2FA</title>
+</head>
+
+<body>
+
+<header>
+    <section class="top">
+        <div id="logo">
+            <img src="img/flogo.jpg" alt="Logo Livraria Bom Tempo"/>
+        </div>
+
+        <div id="btn-voltar">
+            <a href="login.php" class="btn-voltar">← Voltar para Login</a>
+        </div>
+    </section>
+</header>
+
+<main>
+    <div class="form-container">
+        <h2>Segundo Fator de Autenticação</h2>
+
+        <?php if (!empty($erro_autenticacao_2fa)): ?>
+            <div class="erro-autenticacao"><?= $erro_autenticacao_2fa ?></div>
+        <?php endif; ?>
+
+        <form id="form2FA" method="POST" action="valida2FA.php" novalidate>
+            <label for="resposta_2fa"><?= htmlspecialchars($pergunta_label) ?></label>
+
+            <?php if ($perguntaEscolhida === "nomeM"): ?>
+                <input type="text" id="resposta_2fa" name="resposta_2fa"
+                       value="<?= htmlspecialchars($campo_nome) ?>"
+                       placeholder="Digite o nome da sua mãe" autocomplete="off">
+            <?php elseif ($perguntaEscolhida === "cep"): ?>
+                <input type="text" id="resposta_2fa" name="resposta_2fa"
+                       value="<?= htmlspecialchars($campo_cep) ?>"
+                       placeholder="Digite seu CEP (ex: XXXXX-XXX)" autocomplete="off">
+            <?php elseif ($perguntaEscolhida === "dataNasc"): ?>
+                <input type="text" id="resposta_2fa" name="resposta_2fa"
+                       value="<?= htmlspecialchars($campo_dataNasc) ?>"
+                       placeholder="DD/MM/AAAA" autocomplete="off">
+            <?php endif; ?>
+
+            <?php if (isset($erros_2fa['resposta_2fa'])): ?>
+                <div class="erro-campo"><?= $erros_2fa['resposta_2fa'] ?></div>
+            <?php endif; ?>
+
+            <div class='button'>
+                <button type="submit">Verificar</button>
+                <button type="reset">Limpar</button>
+            </div>
+        </form>
+    </div>
+</main>
+
+<script src="https://unpkg.com/imask"></script>
+<script src="js/mascara.js"></script>
+<script>
+    // Aplica a máscara baseada na pergunta
+    document.addEventListener('DOMContentLoaded', function() {
+        const input2FA = document.getElementById('resposta_2fa');
+        if (!input2FA) return;
+
+        const perguntaEscolhida = '<?= $perguntaEscolhida ?>'; // Passa a variável PHP para JS
+
+        if (perguntaEscolhida === 'cep') {
+            IMask(input2FA, { mask: '00000-000' });
+        } else if (perguntaEscolhida === 'dataNasc') {
+            IMask(input2FA, { mask: '00/00/0000' });
+        }
+        // Para 'nomeM', não precisa de máscara
+    });
+</script>
+
+</body>
+</html>
+
+
+
+
+Principais Mudanças no 2fa.php:
+Manipulação de Sessão para 2FA:
+$erros_2fa = $_SESSION['erros_2fa'] ?? []; e $dados_2fa = $_SESSION['dados_2fa'] ?? []; para capturar erros específicos da validação 2FA e dados pré-preenchidos.
+unset($_SESSION['erros_2fa']); unset($_SESSION['dados_2fa']); unset($_SESSION['erro_autenticacao_2fa']); para limpar após exibição.
+Redirecionamento se Não Logado: Adicionado um if (!isset($_SESSION['usuario_logado'])) para garantir que o usuário só acesse esta página após um login bem-sucedido na página anterior.
+Persistência da Pergunta: A pergunta escolhida ($_SESSION['pergunta_2fa']) agora é armazenada na sessão. Isso é crucial para que valida2FA.php saiba qual pergunta foi feita e possa validar a resposta corretamente. Ela só é escolhida uma vez por sessão de 2FA.
+Pré-preenchimento e Tipo de Input:
+O value dos inputs agora usa htmlspecialchars($campo_nome), htmlspecialchars($campo_cep) ou htmlspecialchars($campo_dataNasc) para pré-preencher o campo caso a validação em valida2FA.php falhe.
+O id do input é unificado para resposta_2fa para simplificar o CSS e JavaScript.
+O name do input é resposta_2fa. A validação em valida2FA.php precisará saber qual pergunta foi feita para verificar a resposta contra o banco de dados.
+Mensagens de Erro: O div class="erro-campo" agora verifica $erros_2fa['resposta_2fa'] para exibir erros específicos ao campo. Uma mensagem geral erro_autenticacao_2fa também é adicionada para erros mais amplos.
+Máscaras JavaScript: Adicionei um bloco <script> para aplicar as máscaras IMask dinamicamente ao input resposta_2fa com base na pergunta escolhida (CEP ou Data de Nascimento). Certifique-se de ter os arquivos imask.js e mascara.js no seu diretório js/.
+2. css/doisfa.css
+Este CSS será quase idêntico ao seu login.css, com pequenas adaptações se necessário.
+
+CSS
+
+/* Estilos gerais */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #fdfbe6; /* Cor de fundo */
+    color: #333;
+    display: grid;
+    grid-template-rows: auto 1fr auto; /* Define as linhas: altura automática para header, 1 fração para main (expande), auto para footer (se houver) */
+    grid-template-areas:
+        "header"
+        "main"
+        "."; /* Se houver um footer, você o definiria aqui */
+    align-items: center; /* Centraliza os itens verticalmente dentro de suas áreas (opcional) */
+    min-height: 100vh;
+    margin: 0;
+}
+
+/* Cabeçalho */
+header {
+    width: 100%;
+    background-color: #fdfbe6; /* Um tom mais claro para o cabeçalho */
+    padding: 15px 0;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+#logo img {
+    max-height: 50px;
+}
+
+.btn-voltar {
+    display: inline-block;
+    text-decoration: none;
+    color: #fff;
+    background-color: #c4bd9b; /* Cor primária do botão */
+    padding: 10px 15px;
+    border-radius: 5px;
+    transition: background-color 0.3s ease;
+}
+
+.btn-voltar:hover {
+    background-color: #0056b3;
+}
+
+/* Main e Formulário */
+main {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+
+.form-container {
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 400px; /* Largura máxima do formulário de 2FA (similar ao login) */
+    margin: 20px;
+}
+
+h2 {
+    text-align: center;
+    color: #333;
+    margin-bottom: 20px;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+}
+
+label {
+    margin-top: 10px;
+    color: #555;
+    font-weight: bold;
+}
+
+input[type="text"],
+input[type="password"] { /* O input 2FA pode ser text ou password, dependendo da necessidade */
+    padding: 10px;
+    margin-top: 5px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 1em;
+}
+
+.button {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 20px;
+}
+
+button {
+    padding: 10px 20px;
+    background-color: #007bff; /* Cor azul para o botão de enviar (manter consistência com login) */
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1em;
+    transition: background-color 0.3s ease;
+}
+
+button[type="reset"] {
+    background-color: #dc3545; /* Cor vermelha para o botão de limpar */
+}
+
+button:hover {
+    opacity: 0.9;
+}
+
+/* Mensagens de erro (do erro.css) */
+/* As classes .erro-campo e .erro-autenticacao serão definidas no erro.css */
+
+/* Estilos responsivos (opcional) */
+@media (max-width: 768px) {
+    .form-container {
+        margin: 10px;
+        padding: 20px;
+    }
+
+    .top {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    #btn-voltar {
+        margin-top: 10px;
+    }
+
+    .button {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    button {
+        width: 100%;
+    }
+}
+Onde Salvar os Arquivos:
+2fa.php: Salve na raiz do seu projeto (no mesmo nível de login.php, cadastro.php, etc.).
+doisfa.css: Salve dentro da pasta css/ (ex: css/doisfa.css).
+Próximos Passos (Necessários):
+Você precisará criar o arquivo valida2FA.php que receberá a resposta do formulário 2FA. Este arquivo deve:
+
+Verificar se o usuário está logado (usando $_SESSION['usuario_logado']).
+Recuperar a pergunta que foi feita ($_SESSION['pergunta_2fa']).
+Consultar o banco de dados (usuarios) para obter a resposta correta para aquela pergunta e para o idusuarios do usuário logado.
+Validar a resposta fornecida pelo usuário.
+Se a resposta estiver correta:
+Registrar um evento de log (status='Login Sucesso 2FA').
+Redirecionar o usuário para a área restrita/dashboard (ex: dashboard.php).
+Se a resposta estiver incorreta ou houver erros:
+Registrar um evento de log (status='Login Falha 2FA').
+Armazenar mensagens de erro em $_SESSION['erros_2fa'] ou $_SESSION['erro_autenticacao_2fa'].
+Redirecionar de volta para 2fa.php.

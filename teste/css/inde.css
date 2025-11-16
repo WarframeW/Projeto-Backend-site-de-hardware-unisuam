@@ -1,0 +1,377 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Franklin Gothic Heavy', 'Franklin Gothic', Arial, sans-serif;
+
+
+}
+
+.title a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.title {
+    margin-left: 5.5rem;
+    font-size: 2.5rem;
+    background: linear-gradient(to right, #FFC400, #FF6F00, #FF3D7F);
+    -webkit-background-clip: text;
+    color: transparent;
+    font-weight: 700;
+}
+
+.interface {
+    max-width: 1280px;
+    margin: 0 auto;
+}
+
+.top-header > .interface {
+    display: flex;
+    justify-content: space-between;
+}
+
+header {
+    width: 100%;
+    background: linear-gradient(to right, #1a001a, #050001);
+}
+
+.top-header {
+    padding: 20px 4%;
+}
+
+.icons {
+    margin-right: 5.5rem;
+}
+
+.top-header .icons button {
+    width: 50px;
+    height: 50px;
+    font-size: 20px;
+    color: black;
+    border: 1px solid black;
+    background-color: #ff5167;
+}
+
+/* Esse é o botão principal (ex: DEPARTAMENTOS) */
+.drop-hover > a {
+    color: black;
+}
+
+/* Esses são os links dentro do dropdown */
+.drop-hover .drop a {
+    color: #f6a301;  /* COR DIFERENTE */
+    display: block;
+    margin: 0;
+    padding: 0.5rem;
+    padding-left: 50px;
+}
+
+.bottom-header {
+    background: linear-gradient(to right, #FFC400, #FF6F00, #FF3D7F);
+    padding-bottom: 1px;
+    border-radius: 80rem;
+    max-width: 70rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+}
+
+.bottom-header nav ul {
+    list-style: none;
+    display: flex;
+    gap: 40px;
+    margin: 0;
+    padding: 0;
+}
+
+.bottom-header nav ul a {
+    padding: 20px 40px;
+    color: black;
+    text-decoration: none;
+    font-weight: 600;
+    display: block;
+    transition: color 0.3s;
+}
+
+.bottom-header nav ul li a:hover {
+    color: white;
+    border-radius: 15px;
+}
+
+.drop-hover {
+    position: relative;
+}
+
+.drop-hover .drop {
+    position: absolute;
+    background-color: #5e011c;
+    width: 100%;
+    height: 0;
+    overflow: hidden;
+    transition: 0.2s;
+    border-bottom-left-radius: 30px;
+    border-bottom-right-radius: 30px;
+}
+
+.drop-hover:hover .drop {
+    height: 13rem;
+}
+
+main {
+    display: flex;
+    justify-content: center;
+    background: linear-gradient(to right, #1a001a, #050001);
+
+}
+
+/* Limita a largura interna e centraliza */
+main > .conteudo {
+    max-width: 1200px;
+    width: 100%;
+}
+
+/* BANNER */
+.conteudo .banner {
+    margin-top: 30px;
+    margin-bottom: 40px;
+}
+
+.conteudo .banner img {
+    width: 100%;
+    max-height: 550px; /* ou 250px se quiser mais baixinho */
+    object-fit: cover;
+    display: block;
+    border-radius: 8px;
+}
+
+
+
+
+
+
+.produtos {
+    flex: 1;
+    margin-left: 5rem;
+}
+
+.produtos h2 {
+
+    font-weight: 700;
+    color: orangered;
+    margin-bottom: 20px;
+}
+
+
+.grid-produtos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 10px;
+    width: 90%;
+    margin-left: 4rem;
+
+}
+
+.produto {
+    background: linear-gradient(#FFC400, #FF6F00, #FF3D7F);
+    border: 1px solid black;
+    border-radius: 2.5rem;
+    text-align: center;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.05);
+    transition: transform 0.2s;
+}
+
+.produto:hover {
+    transform: translateY(-5px);
+}
+
+.produto h3 {
+    margin-top: auto;
+    font-size: 1.2rem;
+    margin-bottom: -0.8rem;
+    color: white;
+    text-align: left; /* Alinhamento à esquerda */
+    margin-left: 1rem;
+    font-family: "Cal Sans", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+
+}
+
+.produto p {
+    color: white;
+    font-size: 3rem;
+    text-align: left; /* Alinhamento à esquerda */
+    margin-left: 1rem;
+    font-family: "Cal Sans", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+    margin-bottom: -0.5rem;
+}
+
+
+
+.produto h6{
+    color: white;
+    text-align: left; /* Alinhamento à esquerda */
+    margin-left: 1rem;
+    margin-bottom: -0.1rem;
+    font-family: "Cal Sans", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+
+}
+
+
+
+
+.talugs{
+    background-color: white;
+    height: 15rem;
+    width: 100%;
+    margin-top: 2rem;
+    margin-bottom: 1rem;
+}
+
+.talugs img{
+    height: 14rem;
+    width: auto;
+    max-width: 100%;
+}
+
+
+.produtos button{
+    border-radius: 8rem;
+    height: 3rem;
+    padding-left: 1rem;
+    padding-right: 1rem;
+    font-size: 1.1rem;
+    border: white;
+    margin-top: 0.5rem;
+    margin-bottom: 0.5rem;
+    background: white;
+    color:  #ff5167;
+}
+
+
+
+
+footer {
+    background: linear-gradient(to right, #1a001a, #050001);
+    color: white;
+    display: flex;
+    justify-content: center;    
+    padding: 10px 0;
+    margin-top: 0; /* Remove o espaço acima do footer */
+
+}
+
+
+footer p {
+    margin-right: 4rem;
+}
+
+a {
+    text-decoration: none; /* Remove o sublinhado */
+    color: orange;
+}
+
+
+
+
+
+
+
+
+/* ======== RESPONSIVIDADE ======== */
+
+@media (max-width: 1024px) {
+    .top-header > .interface {
+        flex-direction: column;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .title {
+        margin-left: 0;
+        text-align: center;
+    }
+
+    .icons {
+        margin-right: 0;
+        display: flex;
+        gap: 10px;
+    }
+
+    .bottom-header {
+        max-width: 100%;
+        padding: 1rem 2%;
+        border-radius: 0;
+    }
+
+    .bottom-header nav ul {
+        flex-wrap: wrap;
+        gap: 10px;
+        justify-content: center;
+    }
+
+    .bottom-header nav ul a {
+        padding: 10px 20px;
+        font-size: 0.9rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .top-header .icons button {
+        width: 40px;
+        height: 40px;
+        font-size: 16px;
+    }
+
+    .bottom-header {
+        flex-direction: column;
+    }
+
+    .bottom-header nav ul {
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .bottom-header nav ul li {
+        width: 100%;
+        text-align: center;
+    }
+
+    .bottom-header nav ul li a {
+        width: 100%;
+        padding: 15px 0;
+    }
+
+
+    .drop-hover.open .drop {
+        display: block;
+        height: auto;
+    }
+
+    .drop-hover a {
+        cursor: pointer;
+    }
+
+    .drop a {
+        padding: 0.5rem;
+        padding-left: 50px;
+    }
+}
+
+/* Estilo de hover para desktop */
+@media (min-width: 769px) {
+    .drop-hover:hover .drop {
+        display: block;
+        height: auto;
+    }
+}
+
+
+

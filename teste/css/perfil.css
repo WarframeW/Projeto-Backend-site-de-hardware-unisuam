@@ -1,0 +1,224 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Franklin Gothic Heavy', 'Franklin Gothic', Arial, sans-serif;
+}
+
+.title a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.title {
+    margin-left: 5.5rem;
+    font-size: 2.5rem;
+    background: linear-gradient(to right, #FFC400, #FF6F00, #FF3D7F);
+    -webkit-background-clip: text;
+    color: transparent;
+    font-weight: 700;
+}
+
+.interface {
+    max-width: 1280px;
+    margin: 0 auto;
+}
+
+.top-header > .interface {
+    display: flex;
+    justify-content: space-between;
+}
+
+header {
+    width: 100%;
+    background: linear-gradient(to right, #1a001a, #050001);
+}
+
+.top-header {
+    padding: 20px 4%;
+}
+
+.icons {
+    margin-right: 5.5rem;
+
+}
+
+.top-header .icons button {
+    width: 50px;
+    height: 50px;
+    font-size: 20px;
+    color: black;
+    border: 1px solid black;
+    background-color: #ff5167;
+    cursor: pointer;
+}
+
+
+body{
+    background: linear-gradient(to right, #1a001a, #050001);
+}
+
+
+main {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 20px;
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+  
+  /* Navegação das abas */
+  main nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    gap: 10px;
+    margin-bottom: 30px;
+    border-bottom: 2px solid #ccc;
+    padding-bottom: 10px;
+  }
+  
+  main nav a {
+    text-decoration: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    background-color: #f2f2f2;
+    color: #333;
+    font-weight: 500;
+    transition: all 0.3s ease;
+  }
+  
+  main nav a:hover {
+    background-color: #e0e0e0;
+    color: #000;
+  }
+  
+  /* Aba ativa */
+  main nav a.active {
+    background-color: #007bff;
+    color: white;
+    font-weight: bold;
+    box-shadow: 0 2px 8px rgba(0, 123, 255, 0.4);
+  }
+  
+  /* Link de logout em destaque */
+  main nav a.logout {
+    background-color: #ffe5e5;
+    color: red;
+    font-weight: bold;
+    border: 1px solid red;
+  }
+  
+  main nav a.logout:hover {
+    background-color: #ffcccc;
+  }
+  
+  /* Título das seções */
+  main h2 {
+    margin-top: 0;
+    color: #333;
+    border-left: 5px solid #007bff;
+    padding-left: 10px;
+    font-size: 1.8em;
+  }
+  
+  /* Campos dos dados */
+  main .campo {
+    margin-bottom: 10px;
+    padding: 10px;
+    background-color: #f8f9fa;
+    border-radius: 6px;
+    border-left: 3px solid #007bff;
+    font-size: 1rem;
+  }
+  
+
+  .btn-atualizar {
+    margin-top: 20px;
+    padding: 10px 20px;
+    background-color: #28a745;
+    border: none;
+    border-radius: 6px;
+    color: white;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+  
+  .btn-atualizar:hover {
+    background-color: #218838;
+  }
+  
+
+
+
+
+
+  /* Modal - fundo escurecido */
+.modal-overlay {
+    display: none;
+    position: fixed;
+    z-index: 999;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    justify-content: center;
+    align-items: center;
+  }
+  
+  /* Conteúdo do modal */
+  .modal-content {
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    max-width: 500px;
+    width: 90%;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    position: relative;
+  }
+  
+  /* Botão de fechar */
+  .close-button {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 28px;
+    font-weight: bold;
+    color: #aaa;
+    cursor: pointer;
+  }
+  
+  .close-button:hover {
+    color: #000;
+  }
+  
+  /* Estilo dos campos */
+  .modal-content input[type="text"],
+  .modal-content input[type="email"],
+  .modal-content input[type="tel"],
+  .modal-content input[type="date"] {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+  }
+  
+  /* Botão de salvar */
+  .btn-salvar {
+    background-color: #007bff;
+    color: white;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  
+  .btn-salvar:hover {
+    background-color: #0056b3;
+  }
+  

@@ -1,0 +1,140 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Franklin Gothic Heavy', 'Franklin Gothic', Arial, sans-serif;
+}
+
+.title a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.title {
+    margin-left: 5.5rem;
+    font-size: 2.5rem;
+    background: linear-gradient(to right, #FFC400, #FF6F00, #FF3D7F);
+    -webkit-background-clip: text;
+    color: transparent;
+    font-weight: 700;
+}
+
+.interface {
+    max-width: 1280px;
+    margin: 0 auto;
+}
+
+.top-header > .interface {
+    display: flex;
+    justify-content: space-between;
+}
+
+header {
+    width: 100%;
+    background: linear-gradient(to right, #1a001a, #050001);
+}
+
+.top-header {
+    padding: 20px 4%;
+}
+
+.icons {
+    margin-right: 5.5rem;
+}
+
+.top-header .icons button {
+    width: 50px;
+    height: 50px;
+    font-size: 20px;
+    color: black;
+    border: 1px solid black;
+    background-color: #ff5167;
+}
+
+/* Esse é o botão principal (ex: DEPARTAMENTOS) */
+.drop-hover > a {
+    color: black;
+}
+
+/* Esses são os links dentro do dropdown */
+.drop-hover .drop a {
+    color: #f6a301;  /* COR DIFERENTE */
+    display: block;
+    margin: 0;
+    padding: 0.5rem;
+    padding-left: 50px;
+}
+
+.bottom-header {
+    background: linear-gradient(to right, #FFC400, #FF6F00, #FF3D7F);
+    padding-bottom: 1px;
+    border-radius: 80rem;
+    max-width: 70rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+}
+
+.bottom-header nav ul {
+    list-style: none;
+    display: flex;
+    gap: 40px;
+    margin: 0;
+    padding: 0;
+}
+
+.bottom-header nav ul a {
+    padding: 20px 40px;
+    color: black;
+    text-decoration: none;
+    font-weight: 600;
+    display: block;
+    transition: color 0.3s;
+}
+
+.bottom-header nav ul li a:hover {
+    color: white;
+    border-radius: 15px;
+}
+
+.drop-hover {
+    position: relative;
+}
+
+.drop-hover .drop {
+    position: absolute;
+    background-color: #5e011c;
+    width: 100%;
+    height: 0;
+    overflow: hidden;
+    transition: 0.2s;
+    border-bottom-left-radius: 30px;
+    border-bottom-right-radius: 30px;
+}
+
+.drop-hover:hover .drop {
+    height: 13rem;
+}
+
+
+body {
+    background: linear-gradient(to right, #1a001a, #050001);
+}
+
+form{
+
+    background: linear-gradient(to right, #FFC400, #FF6F00, #FF3D7F);
+    color: white;
+
+}
+
+
+
+form button{
+    background-color: blue;
+    color: white;
+    border-radius: 8px ;
+    padding: 8px;
+    font-size: 15px;
+}

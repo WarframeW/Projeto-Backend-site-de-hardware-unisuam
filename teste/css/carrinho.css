@@ -1,0 +1,339 @@
+/* Reset básico */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Franklin Gothic Heavy', 'Franklin Gothic', Arial, sans-serif;
+}
+
+/* Estilo do título principal */
+.title a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.title {
+    margin-left: 5.5rem;
+    font-size: 2.5rem;
+    background: linear-gradient(to right, #FFC400, #FF6F00, #FF3D7F);
+    -webkit-background-clip: text;
+    color: transparent;
+    font-weight: 700;
+}
+
+/* Layout geral */
+.interface {
+    max-width: 1280px;
+    margin: 0 auto;
+}
+
+.top-header > .interface {
+    display: flex;
+    justify-content: space-between;
+}
+
+header {
+    width: 100%;
+    background: linear-gradient(to right, #1a001a, #050001);
+}
+
+.top-header {
+    padding: 20px 4%;
+}
+
+.icons {
+    margin-right: 5.5rem;
+}
+
+.top-header .icons button {
+    width: 50px;
+    height: 50px;
+    font-size: 20px;
+    color: black;
+    border: 1px solid black;
+    background-color: #ff5167;
+}
+
+/* Botão principal (ex: DEPARTAMENTOS) */
+.drop-hover > a {
+    color: black;
+}
+
+/* Links dentro do dropdown */
+.drop-hover .drop a {
+    color: #f6a301;
+    display: block;
+    margin: 0;
+    padding: 0.5rem;
+    padding-left: 50px;
+}
+
+/* Header inferior */
+.bottom-header {
+    background: linear-gradient(to right, #FFC400, #FF6F00, #FF3D7F);
+    padding-bottom: 1px;
+    border-radius: 80rem;
+    max-width: 70rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+}
+
+.bottom-header nav ul {
+    list-style: none;
+    display: flex;
+    gap: 40px;
+    margin: 0;
+    padding: 0;
+}
+
+.bottom-header nav ul a {
+    padding: 20px 40px;
+    color: black;
+    text-decoration: none;
+    font-weight: 600;
+    display: block;
+    transition: color 0.3s;
+}
+
+.bottom-header nav ul li a:hover {
+    color: white;
+    border-radius: 15px;
+}
+
+.drop-hover {
+    position: relative;
+}
+
+.drop-hover .drop {
+    position: absolute;
+    background-color: #5e011c;
+    width: 100%;
+    height: 0;
+    overflow: hidden;
+    transition: 0.2s;
+    border-bottom-left-radius: 30px;
+    border-bottom-right-radius: 30px;
+}
+
+.drop-hover:hover .drop {
+    height: 13rem;
+}
+
+/* Fundo do site */
+body {
+    background: linear-gradient(to right, #1a001a, #050001);
+    color: white;
+}
+
+/* Contêiner principal do carrinho */
+.carrinho-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    color: white;
+
+    border-radius: 10px;
+}
+
+/* Título do carrinho */
+.carrinho-container h1 {
+    font-size: 2rem;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: linear-gradient(to right, #FFC400, #FF6F00, #FF3D7F);
+    -webkit-background-clip: text;
+    color: transparent;
+    font-weight: bold;
+}
+
+/* Produtos no carrinho */
+.carrinho-produtos {
+
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.produto {
+    display: grid;
+    grid-template-columns: 120px 1fr 150px 50px;
+    align-items: center;
+    gap: 20px;
+    padding: 10px;
+    border-bottom: 1px solid #555;
+    background: linear-gradient(to right, #FFC400, #FF6F00, #FF3D7F);
+    border-radius: 10px;
+}
+
+.produto:last-child {
+    border-bottom: none;
+}
+
+.produto-imagem img {
+    width: 100%;
+    height: auto;
+    border-radius: 5px;
+}
+
+.produto-detalhes h2 {
+    font-size: 1.2rem;
+    margin-bottom: 5px;
+    color: white;
+}
+
+.produto-detalhes p {
+    font-size: 0.9rem;
+    color: black;
+    margin: 2px 0;
+}
+
+.produto-qtd-preco {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.produto-qtd {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.btn-qtd {
+    background-color: orange;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.produto-preco {
+    font-size: 1rem;
+    color: black;
+}
+
+.produto-remover .btn-remover {
+    background-color: #ff4d4d;
+    color: white;
+    border: none;
+    padding: 5px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+/* Cupom e Frete */
+.carrinho-opcoes {
+    display: flex;
+    flex-direction: column; /* Alinha os itens verticalmente */
+    gap: 20px;
+    flex: 2; /* Ocupa mais espaço à esquerda */
+}
+
+.cupom, .frete {
+    flex: 1;
+    background: linear-gradient(to right, #FFC400, #FF6F00, #FF3D7F);
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.cupom h3, .frete h3 {
+    margin-bottom: 10px;
+    color: white;
+}
+
+.cupom input, .frete input {
+    width: calc(100% - 100px);
+    padding: 10px;
+    border: 1px solid #555;
+    border-radius: 5px;
+    margin-right: 10px;
+    background-color: white;
+    color: black;
+}
+
+.btn-aplicar, .btn-calcular {
+    margin-top: 1rem;
+    background-color: #FF6F00;
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+
+.btn-aplicar:hover, .btn-calcular:hover {
+    background-color: #FF3D7F;
+}
+
+/* Resumo */
+.carrinho-resumo {
+    flex: 1; /* Ocupa menos espaço à direita */
+    background: linear-gradient(to right, #FFC400, #FF6F00, #FF3D7F);
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.carrinho-resumo h3 {
+    margin-bottom: 2rem;
+    color: white;
+}
+
+.resumo-detalhes p {
+    display: flex;
+    justify-content: space-between;
+    margin: 5px 0;
+    color: white;
+    
+}
+
+.resumo-detalhes .desconto {
+    color: black;
+}
+
+.resumo-detalhes .parcelado {
+    color: black;
+}
+
+.btn-finalizar {
+    margin-top: 7rem;
+    background-color: #FF6F00;
+    color: white;
+    border: none;
+    padding: 15px 20px;
+    border-radius: 5px; 
+    font-size: 1.2rem;
+    cursor: pointer;
+
+    font-weight: bold;
+
+    display: flex; /* Garante alinhamento interno */
+    align-items: center; /* Centraliza o conteúdo verticalmente */
+    justify-content: center; /* Centraliza o conteúdo horizontalmente */
+    margin-right: auto;
+    margin-left:    auto;
+    gap: 10px; /* Espaçamento entre o ícone e o texto */
+}
+
+.btn-finalizar:hover {
+    background-color: #FF3D7F;
+}
+
+
+
+/* Contêiner geral para Cupom, Frete e Resumo */
+.carrinho-detalhes {
+    display: flex; /* Organiza os itens horizontalmente */
+    gap: 20px; /* Espaçamento entre os itens */
+    margin-bottom: 20px;
+}

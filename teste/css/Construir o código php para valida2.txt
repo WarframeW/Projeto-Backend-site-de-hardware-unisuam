@@ -1,0 +1,245 @@
+Construir o código php para valida2FA.php, consultando a base de dados phpDBLivrariaBomTempoLog, 
+quando o usuário digitar o nome da mãe, ou data de nascimento ou cep. Caso os dados cadastrados na tela de 2fa.php
+seja false, então redirecionar para a tela de login após 3 tentativas.
+Caso seja verdadeiro redirecionar para a tela de sucessso_cadastro.php
+
+
+
+===========================================================================================================================================================================================
+Certo, vamos construir o valida2FA.php. Este script será crucial para a segurança, validando o segundo fator de autenticação e gerenciando as tentativas.
+
+A lógica principal será:
+
+Verificar se o usuário está logado e se a pergunta 2FA foi definida na sessão.
+Obter a resposta enviada pelo usuário e a pergunta esperada.
+Conectar ao banco de dados phpDBLivrariaBomTempoLog.
+Consultar a tabela usuarios para o usuário logado e verificar se a resposta fornecida corresponde ao dado cadastrado (nome da mãe, CEP ou data de nascimento).
+Controlar as tentativas de 2FA usando uma variável de sessão.
+Se a resposta estiver correta, registrar sucesso no log e redirecionar para sucesso_cadastro.php (ou dashboard.php, se for a área restrita).
+Se a resposta estiver incorreta, incrementar o contador de tentativas. Se as tentativas excederem 3, deslogar o usuário, registrar falha no log e redirecionar para login.php. Caso contrário, registrar falha no log e redirecionar de volta para 2fa.php com uma mensagem de erro.
+Aqui está o código para valida2FA.php:
+
+valida2FA.php
+
+PHP
+
+<?php
+session_start();
+
+// Inclua seu arquivo de conexão com o banco de dados
+// Certifique-se de que 'config.php' contém a conexão PDO ($pdo)
+include 'conexaodb/config.php'; // Ajuste o caminho conforme necessário
+
+// Define o número máximo de tentativas permitidas para o 2FA
+define('MAX_TENTATIVAS_2FA', 3);
+
+// 1. Verificar se o usuário está logado
+if (!isset($_SESSION['usuario_logado'])) {
+    // Se o usuário não está logado (por exemplo, acessou direto valida2FA.php)
+    $_SESSION['erro_autenticacao'] = "Acesso não autorizado. Por favor, faça login novamente.";
+    header("Location: login.php");
+    exit();
+}
+
+// 2. Verificar se a pergunta 2FA foi definida na sessão
+if (!isset($_SESSION['pergunta_2fa'])) {
+    // Se não há pergunta 2FA na sessão (erro na lógica ou acesso direto)
+    $_SESSION['erro_autenticacao_2fa'] = "Erro na autenticação de dois fatores. Por favor, tente novamente.";
+    header("Location: 2fa.php"); // Redireciona de volta para gerar uma nova pergunta
+    exit();
+}
+
+// 3. Obter os dados da sessão
+$usuario_logado = $_SESSION['usuario_logado'];
+$id_usuario = $usuario_logado['id'];
+$pergunta_escolhida = $_SESSION['pergunta_2fa'];
+$resposta_usuario = trim($_POST['resposta_2fa'] ?? '');
+
+// Inicializa o contador de tentativas se não existir
+if (!isset($_SESSION['tentativas_2fa'])) {
+    $_SESSION['tentativas_2fa'] = 0;
+}
+
+// Array para armazenar erros de validação da resposta 2FA
+$erros_2fa = [];
+$dados_2fa = []; // Para manter o valor digitado
+
+// Armazena a resposta para pré-preenchimento
+if ($pergunta_escolhida === 'nomeM') {
+    $dados_2fa['nomeM'] = htmlspecialchars($resposta_usuario);
+} elseif ($pergunta_escolhida === 'cep') {
+    $dados_2fa['cep'] = htmlspecialchars($resposta_usuario);
+} elseif ($pergunta_escolhida === 'dataNasc') {
+    $dados_2fa['dataNasc'] = htmlspecialchars($resposta_usuario);
+}
+
+// Validação simples: verificar se a resposta não está vazia
+if (empty($resposta_usuario)) {
+    $erros_2fa['resposta_2fa'] = "Por favor, preencha a resposta.";
+    $_SESSION['erros_2fa'] = $erros_2fa;
+    $_SESSION['dados_2fa'] = $dados_2fa;
+    $_SESSION['tentativas_2fa']++; // Conta tentativa mesmo se vazio
+
+    if ($_SESSION['tentativas_2fa'] >= MAX_TENTATIVAS_2FA) {
+        // Excedeu as tentativas, desloga e redireciona para o login
+        session_destroy();
+        $_SESSION['erro_autenticacao'] = "Você excedeu o número máximo de tentativas de 2FA. Faça login novamente.";
+        // Log de falha de 2FA por exceder tentativas
+        log_autenticacao($pdo, $usuario_logado['login'], $usuario_logado['nome'], $usuario_logado['cpf'], $id_usuario, 'Login Falha 2FA (Tentativas Excedidas)');
+        header("Location: login.php");
+        exit();
+    } else {
+        // Redireciona de volta para 2fa.php com o erro
+        $_SESSION['erro_autenticacao_2fa'] = "Resposta inválida. Você tem " . (MAX_TENTATIVAS_2FA - $_SESSION['tentativas_2fa']) . " tentativas restantes.";
+        header("Location: 2fa.php");
+        exit();
+    }
+}
+
+try {
+    // Consulta o banco de dados para obter a resposta correta para a pergunta
+    $campo_db = '';
+    switch ($pergunta_escolhida) {
+        case "nomeM":
+            $campo_db = 'nome_materno';
+            break;
+        case "cep":
+            $campo_db = 'cep';
+            break;
+        case "dataNasc":
+            $campo_db = 'data_nascimento';
+            break;
+        default:
+            // Caso a pergunta não seja reconhecida (situação inesperada)
+            $_SESSION['erro_autenticacao_2fa'] = "Erro interno: Pergunta de 2FA inválida.";
+            $_SESSION['tentativas_2fa']++;
+            log_autenticacao($pdo, $usuario_logado['login'], $usuario_logado['nome'], $usuario_logado['cpf'], $id_usuario, 'Login Falha 2FA (Pergunta Inesperada)');
+            header("Location: 2fa.php");
+            exit();
+    }
+
+    $stmt = $pdo->prepare("SELECT " . $campo_db . " FROM usuarios WHERE idusuarios = ?");
+    $stmt->execute([$id_usuario]);
+    $dados_usuario_2fa = $stmt->fetch(PDO::FETCH_ASSOC);
+
+    $resposta_correta_db = $dados_usuario_2fa[$campo_db] ?? null;
+
+    $resposta_correta = false;
+
+    // Comparar a resposta do usuário com o dado do banco de dados
+    if ($pergunta_escolhida === "dataNasc") {
+        // Formata a data do banco para 'DD/MM/AAAA' para comparação, se necessário
+        // Supondo que a data no banco esteja em 'YYYY-MM-DD'
+        $data_nasc_db_formatada = '';
+        if ($resposta_correta_db) {
+             $data_nasc_db_formatada = date('d/m/Y', strtotime($resposta_correta_db));
+        }
+        $resposta_correta = ($resposta_usuario === $data_nasc_db_formatada);
+    } else {
+        // Para nome da mãe e CEP, comparação direta (case-insensitive para nome da mãe, se preferir)
+        // CEP pode ter caracteres especiais, então comparação exata é melhor, ou normalizar antes de armazenar e comparar.
+        $resposta_correta = (mb_strtolower($resposta_usuario, 'UTF-8') === mb_strtolower($resposta_correta_db ?? '', 'UTF-8'));
+    }
+
+    if ($resposta_correta) {
+        // Resposta 2FA correta
+        unset($_SESSION['tentativas_2fa']); // Limpa o contador de tentativas
+        unset($_SESSION['pergunta_2fa']); // Limpa a pergunta 2FA
+        $_SESSION['2fa_verificado'] = true; // Marca que o 2FA foi verificado com sucesso
+
+        // Log de sucesso da autenticação 2FA
+        log_autenticacao($pdo, $usuario_logado['login'], $usuario_logado['nome'], $usuario_logado['cpf'], $id_usuario, 'Login Sucesso 2FA');
+
+        // Redireciona para a tela de sucesso ou dashboard
+        header("Location: sucesso_cadastro.php"); // Ou dashboard.php
+        exit();
+
+    } else {
+        // Resposta 2FA incorreta
+        $_SESSION['tentativas_2fa']++; // Incrementa o contador de tentativas
+
+        // Log de falha da autenticação 2FA
+        log_autenticacao($pdo, $usuario_logado['login'], $usuario_logado['nome'], $usuario_logado['cpf'], $id_usuario, 'Login Falha 2FA');
+
+        if ($_SESSION['tentativas_2fa'] >= MAX_TENTATIVAS_2FA) {
+            // Excedeu as tentativas, desloga o usuário
+            session_destroy(); // Destrói todas as informações da sessão
+            $_SESSION['erro_autenticacao'] = "Você excedeu o número máximo de tentativas de 2FA. Por favor, faça login novamente.";
+            header("Location: login.php");
+            exit();
+        } else {
+            // Redireciona de volta para 2fa.php com mensagem de erro
+            $_SESSION['erro_autenticacao_2fa'] = "Resposta incorreta. Você tem " . (MAX_TENTATIVAS_2FA - $_SESSION['tentativas_2fa']) . " tentativas restantes.";
+            $_SESSION['dados_2fa'] = $dados_2fa; // Mantém o campo preenchido
+            header("Location: 2fa.php");
+            exit();
+        }
+    }
+
+} catch (PDOException $e) {
+    // Erro de banco de dados
+    error_log("Erro de banco de dados durante a validação 2FA: " . $e->getMessage());
+    $_SESSION['erro_autenticacao_2fa'] = "Ocorreu um erro interno. Tente novamente mais tarde.";
+    $_SESSION['dados_2fa'] = $dados_2fa; // Mantém o campo preenchido
+    $_SESSION['tentativas_2fa']++; // Conta tentativa mesmo com erro de DB
+    // Log de erro interno
+    log_autenticacao($pdo, $usuario_logado['login'], $usuario_logado['nome'], $usuario_logado['cpf'], $id_usuario, 'Login Falha 2FA (Erro Interno)');
+    header("Location: 2fa.php");
+    exit();
+}
+
+// Função auxiliar para registrar logs
+function log_autenticacao($pdo, $login, $nome, $cpf, $id_usuario, $status) {
+    try {
+        $dataLog = date('Y-m-d');
+        $horaLog = date('H:i:s');
+        $stmtLog = $pdo->prepare("INSERT INTO log(login, nome, cpf, data_log, hora_log, status, usuarios_idusuarios) VALUES (?, ?, ?, ?, ?, ?, ?)");
+        $stmtLog->execute([
+            $login,
+            $nome,
+            $cpf,
+            $dataLog,
+            $horaLog,
+            $status,
+            $id_usuario
+        ]);
+    } catch (PDOException $e) {
+        // Em caso de erro ao registrar o log, apenas loga o erro sem interromper o fluxo principal
+        error_log("Erro ao registrar log de autenticação 2FA: " . $e->getMessage());
+    }
+}
+?>
+
+
+
+Onde Salvar:
+Salve este código como valida2FA.php na raiz do seu projeto.
+
+Explicação e Recomendações:
+session_start();: Essencial no início do arquivo para acessar as variáveis de sessão.
+include 'conexaodb/config.php';: Inclui seu arquivo de conexão com o banco de dados. Certifique-se de que o caminho esteja correto.
+MAX_TENTATIVAS_2FA: Uma constante que define o número máximo de tentativas de 2FA.
+Verificação de Login e Pergunta 2FA:
+O script primeiro verifica se o usuário está logado ($_SESSION['usuario_logado']) e se uma pergunta_2fa foi realmente definida na sessão. Isso evita acessos diretos e inconsistências.
+Contador de Tentativas ($_SESSION['tentativas_2fa']):
+Uma variável de sessão é usada para contar as tentativas. Ela é inicializada em 0 na primeira vez que o usuário chega a 2fa.php.
+É incrementada a cada tentativa incorreta.
+Se o número de tentativas exceder MAX_TENTATIVAS_2FA, a sessão é destruída (session_destroy()), forçando o usuário a fazer login novamente. Isso é uma medida de segurança importante contra ataques de força bruta no 2FA.
+Validação da Resposta:
+O switch é usado para determinar qual campo do banco de dados deve ser consultado com base na pergunta_escolhida que está na sessão.
+A consulta (SELECT $campo_db FROM usuarios WHERE idusuarios = ?) busca o dado correto para o usuário logado.
+Comparação da Resposta:
+Para nome_materno e cep: A comparação é feita convertendo ambos para minúsculas (mb_strtolower) para tornar a verificação case-insensitive, o que é mais amigável para o usuário. Para CEP, uma comparação exata pode ser preferível se você tiver um formato estrito.
+Para data_nascimento: É crucial que o formato da data seja consistente. Assumi que você armazena no banco como YYYY-MM-DD e o usuário digita DD/MM/AAAA. A data do banco é formatada para DD/MM/AAAA antes da comparação.
+Função log_autenticacao():
+Criei uma função auxiliar para padronizar o registro de logs. Isso torna o código mais limpo e fácil de manter.
+Os logs registram o status (Sucesso 2FA, Falha 2FA, etc.).
+Redirecionamentos:
+Sucesso: Redireciona para sucesso_cadastro.php (ou o dashboard principal do usuário, como home.php, dashboard.php, etc., que seria o mais comum após um login completo).
+Falha (tentativas restantes): Redireciona de volta para 2fa.php com uma mensagem de erro e o campo pré-preenchido.
+Falha (tentativas excedidas): Destrói a sessão e redireciona para login.php com uma mensagem de erro geral.
+Erros de Banco de Dados: Registra o erro no log do servidor e exibe uma mensagem genérica ao usuário, redirecionando para 2fa.php.
+Considerações Adicionais:
+Hashing de Dados Sensíveis: Se nome_materno, cep ou data_nascimento forem considerados dados sensíveis que você não quer armazenar em texto puro no banco de dados, você deve hashá-los (usando password_hash ou um método similar) e depois usar password_verify para compará-los, da mesma forma que você faria com a senha principal. Isso aumenta a segurança. No entanto, para fins de recuperação de conta, algumas vezes esses dados são mantidos como texto puro ou com um hash fraco para permitir a comparação. Avalie o risco vs. usabilidade.
+Limpeza da Sessão: Após o sucesso do 2FA, é importante limpar as variáveis de sessão relacionadas ao 2FA (tentativas_2fa, pergunta_2fa) para garantir que o usuário não seja solicitado novamente na mesma sessão e para evitar vulnerabilidades.
+Nome da Tela de Sucesso: O requisito menciona sucesso_cadastro.php. Se esta tela for apenas uma página de confirmação de cadastro e o usuário já se logou, talvez seja mais apropriado redirecionar para uma área restrita/dashboard (dashboard.php ou home.php). Ajuste o header("Location: sucesso_cadastro.php"); conforme a sua arquitetura.

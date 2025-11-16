@@ -1,0 +1,253 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Franklin Gothic Heavy', 'Franklin Gothic', Arial, sans-serif;
+}
+
+.title a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.title {
+    margin-left: 5.5rem;
+    font-size: 2.5rem;
+    background: linear-gradient(to right, #FFC400, #FF6F00, #FF3D7F);
+    -webkit-background-clip: text;
+    color: transparent;
+    font-weight: 700;
+}
+
+.interface {
+    max-width: 1280px;
+    margin: 0 auto;
+}
+
+.top-header > .interface {
+    display: flex;
+    justify-content: space-between;
+}
+
+header {
+    width: 100%;
+    background: linear-gradient(to right, #1a001a, #050001);
+}
+
+.top-header {
+    padding: 20px 4%;
+}
+
+.icons {
+    margin-right: 5.5rem;
+}
+
+.top-header .icons button {
+    width: 50px;
+    height: 50px;
+    font-size: 20px;
+    color: black;
+    border: 1px solid black;
+    background-color: #ff5167;
+}
+
+/* Esse é o botão principal (ex: DEPARTAMENTOS) */
+.drop-hover > a {
+    color: black;
+}
+
+/* Esses são os links dentro do dropdown */
+.drop-hover .drop a {
+    color: #f6a301;  /* COR DIFERENTE */
+    display: block;
+    margin: 0;
+    padding: 0.5rem;
+    padding-left: 50px;
+}
+
+.bottom-header {
+    background: linear-gradient(to right, #FFC400, #FF6F00, #FF3D7F);
+    padding-bottom: 1px;
+    border-radius: 80rem;
+    max-width: 70rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+}
+
+.bottom-header nav ul {
+    list-style: none;
+    display: flex;
+    gap: 40px;
+    margin: 0;
+    padding: 0;
+}
+
+.bottom-header nav ul a {
+    padding: 20px 40px;
+    color: black;
+    text-decoration: none;
+    font-weight: 600;
+    display: block;
+    transition: color 0.3s;
+}
+
+.bottom-header nav ul li a:hover {
+    color: white;
+    border-radius: 15px;
+}
+
+.drop-hover {
+    position: relative;
+}
+
+.drop-hover .drop {
+    position: absolute;
+    background-color: #5e011c;
+    width: 100%;
+    height: 0;
+    overflow: hidden;
+    transition: 0.2s;
+    border-bottom-left-radius: 30px;
+    border-bottom-right-radius: 30px;
+}
+
+.drop-hover:hover .drop {
+    height: 13rem;
+}
+
+
+
+body{
+
+    background: linear-gradient(to right, #1a001a, #050001);
+
+}
+
+
+
+
+
+
+
+main {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: linear-gradient(to right, #1a001a, #050001);
+    max-width: 65rem; /* Define a mesma largura do .bottom-header */
+    margin: 0 auto; /* Centraliza o main horizontalmente */
+
+}
+
+/* Estilo do produto */
+.produto {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: linear-gradient(to right, #FFC400, #FF6F00, #FF3D7F);
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    max-width: 900px;
+    width: 100%;
+    gap: 20px;
+}
+
+/* Estilo da imagem do produto */
+.produto-imagem img {
+    width: 120px;
+    height: auto;
+    border-radius: 5px;
+
+}
+
+/* Estilo dos detalhes do produto */
+.produto-detalhes {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.produto-detalhes .marca {
+    font-size: 0.9rem;
+    color: #555;
+}
+
+.produto-detalhes .nome-produto {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #333;
+}
+
+.produto-detalhes .avaliacao {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.produto-detalhes .estrelas {
+    color: purple; /* Cor das estrelas */
+    font-size: 1rem;
+}
+
+.produto-detalhes .comentarios {
+    font-size: 0.9rem;
+    color: #777;
+}
+
+/* Estilo da seção de preço */
+.produto-preco {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+}
+
+.produto-preco .preco-antigo {
+    font-size: 0.9rem;
+    color: black;
+    text-decoration: line-through;
+}
+
+.produto-preco .preco-atual {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: black;
+}
+
+.produto-preco .preco-pix {
+    font-size: 0.9rem;
+    color: black;
+}
+
+/* Estilo das ações (botão e ícone de favorito) */
+.produto-acoes {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.produto-acoes .btn-comprar {
+    background-color: white;
+    color: black;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    transition: background-color 0.3s;
+}
+
+.produto-acoes .btn-comprar:hover {
+    background-color: #e65c00;
+}
+

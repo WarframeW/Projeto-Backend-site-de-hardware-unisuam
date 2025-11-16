@@ -1,0 +1,116 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Franklin Gothic Heavy', 'Franklin Gothic', Arial, sans-serif;
+}
+
+.title a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.title {
+    margin-left: 5.5rem;
+    font-size: 2.5rem;
+    background: linear-gradient(to right, #FFC400, #FF6F00, #FF3D7F);
+    -webkit-background-clip: text;
+    color: transparent;
+    font-weight: 700;
+}
+
+.interface {
+    max-width: 1280px;
+    margin: 0 auto;
+}
+
+.top-header > .interface {
+    display: flex;
+    justify-content: space-between;
+}
+
+header {
+    width: 100%;
+    background: linear-gradient(to right, #1a001a, #050001);
+}
+
+.top-header {
+    padding: 20px 4%;
+}
+
+.icons {
+    margin-right: 5.5rem;
+}
+
+.top-header .icons button {
+    width: 50px;
+    height: 50px;
+    font-size: 20px;
+    color: black;
+    border: 1px solid black;
+    background-color: #ff5167;
+}
+
+
+body{
+    background: linear-gradient(to right, #1a001a, #050001);
+}
+
+
+form{
+    margin-left: auto;
+    margin-right: auto;
+    background: linear-gradient(to right, #FFC400, #FF6F00, #FF3D7F);
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    max-width: 700px;
+    border-radius: 2rem;
+}
+
+form input {
+    width: 80%;
+    height: 2.5rem;
+    margin: 10px 0;
+    padding: 0 20px;
+    font-size: 1.2rem;
+    border: none;
+    border-radius: 5px;
+    color: black;
+}
+
+form label {
+    font-size: 1.2rem;
+    color: white;
+    margin-top: 10px;
+}
+
+form select{
+    width: 80%;
+    height: 2.5rem;
+    margin: 10px 0;
+    padding: 0 20px;
+    font-size: 1.2rem;
+    border: none;
+    border-radius: 5px;
+}
+
+
+form .button {
+    display: flex;
+    justify-content: space-between; /* Distribui os botões horizontalmente */
+    width: 80%; /* Ajusta a largura do container dos botões */
+    margin-top: 20px; /* Adiciona espaço acima dos botões */
+}
+
+form .button button {
+    width: 48%; /* Ajusta a largura de cada botão */
+    height: 2.5rem;
+    font-size: 1.2rem;
+    border: none;
+    border-radius: 5px;
+    color: white;
+    background-color: purple; /* Cor de fundo dos botões */
+    cursor: pointer;
+    margin-bottom: 2rem;
+}
